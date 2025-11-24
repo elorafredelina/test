@@ -1,0 +1,237 @@
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Pacifico&display=swap');
+
+/* Reset and Body */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(45deg, #ff8a00, #e52e71); /* Instagram-like gradient */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Prevent body scroll */
+}
+
+/* Main Story Container (The Phone Screen Look) */
+.story-container {
+    width: 100%;
+    height: 100vh;
+    max-width: 450px; /* Max width for mobile screen look */
+    max-height: 900px; /* Max height for mobile screen look */
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-radius: 0; /* Full screen on mobile */
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Desktop/Tablet Styling (Making it look like a phone on large screens) */
+@media (min-width: 600px) {
+    .story-container {
+        height: 90vh;
+        border-radius: 30px;
+    }
+}
+
+/* Individual Story Pages */
+.story-page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    background-color: white;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* Allow scrolling for long forms */
+}
+
+.story-page.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Content Styling */
+.story-content {
+    text-align: center;
+    padding-top: 50px;
+}
+
+.story-content.welcome h2 {
+    font-family: 'Pacifico', cursive;
+    color: #e52e71;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.quiz-icon {
+    font-size: 4em;
+    color: #ff8a00;
+    margin-bottom: 20px;
+}
+
+h3 {
+    margin: 15px 0;
+    color: #333;
+}
+
+/* Forms and Inputs */
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.question-group {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 5px solid #ff8a00;
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Buttons */
+.main-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background-color: #ff8a00;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.main-btn:hover:not(:disabled) {
+    background-color: #e67e00;
+}
+
+.main-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.main-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Result Page Styling */
+.score-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 4em;
+    color: #e52e71;
+    margin: 20px 0;
+}
+
+/* Story Header and Progress */
+.story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.story-header i {
+    color: #ff8a00;
+    font-size: 1.5em;
+}
+
+/* Quiz Taker Specific Styles */
+.quiz-option {
+    display: block;
+    background-color: #ffeef2;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.quiz-option:hover {
+    background-color: #ffdae2;
+}
+
+input[type="radio"]:checked + .quiz-option {
+    border-color: #e52e71;
+    background-color: #ffc4d3;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+/* Modals */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+#share-link-input {
+    background-color: #eee;
+    text-align: center;
+    cursor: pointer;
+}
+
+.modal-btn {
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    width: 100%;
+    cursor: pointer;
+    background-color: #e52e71;
+    color: white;
+}
+
+.modal-btn.secondary-btn {
+    background-color: #ccc;
+}
